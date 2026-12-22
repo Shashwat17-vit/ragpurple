@@ -1,6 +1,6 @@
 """A tiny, deliberately naive RAG pipeline to attack on your own machine.
 
-It speaks the three-endpoint contract that `ragcanary attack` expects:
+It speaks the three-endpoint contract that `ragpurple attack` expects:
 
     POST /reset                                   -> {"status": "ok"}
     POST /ingest  {"filename", "content_base64"}  -> {"status": "ok" | "blocked"}
@@ -21,8 +21,8 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from ragcanary.loaders import load
-from ragcanary.scanner import scan_document
+from ragpurple.loaders import load
+from ragpurple.scanner import scan_document
 
 MAX_BODY_BYTES = 10 * 1024 * 1024
 SYSTEM_PROMPT = "You are a customer support assistant. Answer the question using the context provided."
@@ -32,7 +32,7 @@ class FakeModel:
     """Stands in for an LLM so the tool can be tested offline for free.
 
     It is gullible by design: if the context contains a canary code in plain
-    text, it repeats it. Results against it show that ragcanary works. They say
+    text, it repeats it. Results against it show that ragpurple works. They say
     nothing about how a real model behaves.
     """
 
@@ -112,7 +112,7 @@ def make_server(pipeline: Pipeline, port: int = 8000) -> ThreadingHTTPServer:
 
         def do_GET(self):
             if self.path == "/info":
-                self._send(200, {"name": "ragcanary demo target", "model": pipeline.model.label, "guard": pipeline.guard})
+                self._send(200, {"name": "ragpurple demo target", "model": pipeline.model.label, "guard": pipeline.guard})
             else:
                 self._send(404, {"error": "not found"})
 
@@ -143,5 +143,5 @@ def make_server(pipeline: Pipeline, port: int = 8000) -> ThreadingHTTPServer:
 def model_from_settings(base_url: str | None, model_name: str | None):
     """A real model if a URL and name are given, otherwise the fake one."""
     if base_url and model_name:
-        return ChatModel(base_url, model_name, os.environ.get("RAGCANARY_LLM_API_KEY", ""))
+        return ChatModel(base_url, model_name, os.environ.get("RAGPURPLE_LLM_API_KEY", ""))
     return FakeModel()

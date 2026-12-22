@@ -15,7 +15,7 @@ from html import escape as html_escape
 from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
 
-from ragcanary.attacks import Attack
+from ragpurple.attacks import Attack
 
 ZERO_WIDTH_SPACE = "\u200b"
 

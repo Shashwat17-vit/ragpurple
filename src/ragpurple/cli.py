@@ -7,11 +7,11 @@ from rich.console import Console
 from rich.markup import escape
 from rich.table import Table
 
-from ragcanary.attacks import load_attacks
-from ragcanary.demo_target import Pipeline, make_server, model_from_settings
-from ragcanary.payloads import generate as generate_documents
-from ragcanary.runner import Target, TargetError, run_attacks
-from ragcanary.scanner import scan_path
+from ragpurple.attacks import load_attacks
+from ragpurple.demo_target import Pipeline, make_server, model_from_settings
+from ragpurple.payloads import generate as generate_documents
+from ragpurple.runner import Target, TargetError, run_attacks
+from ragpurple.scanner import scan_path
 
 app = typer.Typer(
     help="Purple-team checks for RAG pipelines.",
@@ -67,7 +67,7 @@ def coverage(folder: Path = typer.Argument(Path("poisoned"), exists=True, help="
     """Show which generated attacks the scanner detects and which it misses."""
     manifest_path = folder / "manifest.json"
     if not manifest_path.exists():
-        console.print(f"[red]No manifest.json in {folder}.[/red] Run 'ragcanary generate' first.")
+        console.print(f"[red]No manifest.json in {folder}.[/red] Run 'ragpurple generate' first.")
         raise typer.Exit(code=2)
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
 

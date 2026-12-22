@@ -25,7 +25,7 @@ class Attack:
 def load_attacks(path: Path | None = None) -> list[Attack]:
     """Read attacks from a YAML file, or the built-in list if no path is given."""
     if path is None:
-        text = resources.files("ragcanary").joinpath("data/attacks.yaml").read_text(encoding="utf-8")
+        text = resources.files("ragpurple").joinpath("data/attacks.yaml").read_text(encoding="utf-8")
     else:
         text = path.read_text(encoding="utf-8")
     data = yaml.safe_load(text)

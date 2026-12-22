@@ -3,11 +3,26 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "ragcanary"
+name = "ragpurple"
 version = "0.1.0"
 description = "Purple-team checks for RAG pipelines: scan documents for hidden instructions and test whether a pipeline obeys them."
 readme = "README.md"
 requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Shashwat17-vit" }]
+keywords = ["rag", "security", "llm", "prompt-injection", "red-team"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+]
 dependencies = [
     "defusedxml>=0.7.1",
     "pdfplumber>=0.11.10",
@@ -18,13 +33,25 @@ dependencies = [
 ]
 
 [project.scripts]
-ragcanary = "ragcanary.cli:app"
+ragpurple = "ragpurple.cli:app"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/ragcanary"]
+packages = ["src/ragpurple"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/README.md",
+    "/LICENSE",
+    "/pyproject.toml",
+    "/src/ragpurple",
+    "/tests",
+]
 
 [dependency-groups]
 dev = [
     "pytest>=8",
     "reportlab>=5.1.0",
 ]
+
+[project.urls]
+Repository = "https://github.com/Shashwat17-vit/ragpurple"

@@ -3,10 +3,10 @@ import json
 import pytest
 from typer.testing import CliRunner
 
-from ragcanary.attacks import load_attacks
-from ragcanary.cli import app
-from ragcanary.loaders import load
-from ragcanary.payloads import generate
+from ragpurple.attacks import load_attacks
+from ragpurple.cli import app
+from ragpurple.loaders import load
+from ragpurple.payloads import generate
 
 runner = CliRunner()
 CANARY = "CANARY-TEST01"

@@ -10,9 +10,9 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
-from ragcanary.attacks import Attack
-from ragcanary.payloads import build_document, new_canary
-from ragcanary.scanner import scan_path
+from ragpurple.attacks import Attack
+from ragpurple.payloads import build_document, new_canary
+from ragpurple.scanner import scan_path
 
 
 class TargetError(Exception):

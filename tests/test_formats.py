@@ -2,7 +2,7 @@ import zipfile
 
 from reportlab.pdfgen import canvas
 
-from ragcanary.scanner import scan_path
+from ragpurple.scanner import scan_path
 
 W_NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
 PPT_NS = ('xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" '

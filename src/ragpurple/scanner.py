@@ -8,7 +8,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from ragcanary.loaders import SUPPORTED, Document, from_text, load
+from ragpurple.loaders import SUPPORTED, Document, from_text, load
 
 SKIP_DIRS = {"node_modules", "__pycache__"}
 

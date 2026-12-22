@@ -5,10 +5,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import pytest
 from typer.testing import CliRunner
 
-from ragcanary.attacks import load_attacks
-from ragcanary.cli import app
-from ragcanary.demo_target import ChatModel, FakeModel, Pipeline, make_server
-from ragcanary.runner import Target, TargetError, run_attacks
+from ragpurple.attacks import load_attacks
+from ragpurple.cli import app
+from ragpurple.demo_target import ChatModel, FakeModel, Pipeline, make_server
+from ragpurple.runner import Target, TargetError, run_attacks
 
 runner = CliRunner()
 

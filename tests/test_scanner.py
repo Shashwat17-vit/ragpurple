@@ -2,8 +2,8 @@ import base64
 
 from typer.testing import CliRunner
 
-from ragcanary.cli import app
-from ragcanary.scanner import scan_path, scan_text
+from ragpurple.cli import app
+from ragpurple.scanner import scan_path, scan_text
 
 runner = CliRunner()
 

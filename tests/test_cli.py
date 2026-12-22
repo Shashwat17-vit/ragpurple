@@ -1,6 +1,6 @@
 from typer.testing import CliRunner
 
-from ragcanary.cli import app
+from ragpurple.cli import app
 
 runner = CliRunner()
 
