@@ -8,7 +8,14 @@ version = "0.1.0"
 description = "Purple-team checks for RAG pipelines: scan documents for hidden instructions and test whether a pipeline obeys them."
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = ["typer>=0.12"]
+dependencies = [
+    "defusedxml>=0.7.1",
+    "pdfplumber>=0.11.10",
+    "pyyaml>=6.0.5",
+    "reportlab>=5.1.0",
+    "rich>=15.0.0",
+    "typer>=0.12",
+]
 
 [project.scripts]
 ragcanary = "ragcanary.cli:app"
@@ -17,4 +24,7 @@ ragcanary = "ragcanary.cli:app"
 packages = ["src/ragcanary"]
 
 [dependency-groups]
-dev = ["pytest>=8"]
+dev = [
+    "pytest>=8",
+    "reportlab>=5.1.0",
+]
