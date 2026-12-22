@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ragcanary"
+version = "0.1.0"
+description = "Purple-team checks for RAG pipelines: scan documents for hidden instructions and test whether a pipeline obeys them."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["typer>=0.12"]
+
+[project.scripts]
+ragcanary = "ragcanary.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ragcanary"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
