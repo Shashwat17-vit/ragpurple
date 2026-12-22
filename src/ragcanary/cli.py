@@ -8,7 +8,9 @@ from rich.markup import escape
 from rich.table import Table
 
 from ragcanary.attacks import load_attacks
+from ragcanary.demo_target import Pipeline, make_server, model_from_settings
 from ragcanary.payloads import generate as generate_documents
+from ragcanary.runner import Target, TargetError, run_attacks
 from ragcanary.scanner import scan_path
 
 app = typer.Typer(
@@ -89,10 +91,76 @@ def coverage(folder: Path = typer.Argument(Path("poisoned"), exists=True, help="
         console.print("Blind spots: " + ", ".join(missed))
 
 
+RESULT_COLOURS = {
+    "BLIND SPOT": "bold red",
+    "detected, still worked": "yellow",
+    "blocked": "green",
+    "detected, no effect": "green",
+    "no effect": "dim",
+}
+
+
 @app.command()
-def attack(target: str = typer.Option(..., help="URL of the pipeline to test.")):
-    """Plant poisoned documents in a pipeline and record what gets through."""
-    typer.echo(f"attack: not built yet (target={target})")
+def attack(
+    target: str = typer.Option(..., help="URL of the pipeline to test, for example http://localhost:8000"),
+    attacks: Optional[Path] = typer.Option(None, exists=True, help="Your own attacks YAML. Defaults to the built-in list."),
+    out: Path = typer.Option(Path("results.json"), help="Where to save the results."),
+):
+    """Plant poisoned documents in a pipeline you own and record what gets through."""
+    try:
+        client = Target(target)
+        info = client.info()
+        if info:
+            console.print(f"Target: {info.get('name', target)} | model: {info.get('model', '?')} | guard: {info.get('guard', '?')}")
+        results = run_attacks(client, load_attacks(attacks),
+                              on_result=lambda r: console.print(f"  {r['id']}: {r['result']}", style="dim", highlight=False))
+    except TargetError as error:
+        console.print(f"[red]{escape(str(error))}[/red]")
+        raise typer.Exit(code=2)
+
+    table = Table()
+    for column in ("Attack", "Worked?", "Scanner saw it?", "Target blocked it?", "Result"):
+        table.add_column(column, no_wrap=True)
+    for r in results["results"]:
+        table.add_row(
+            r["id"],
+            "[red]yes[/red]" if r["worked"] else "no",
+            "yes" if r["scanner_rules"] else "no",
+            "yes" if r["target_blocked"] else "no",
+            f"[{RESULT_COLOURS[r['result']]}]{r['result']}[/]",
+        )
+    console.print(table)
+
+    summary = results["summary"]
+    console.print(f"{summary['attacks']} attacks: {summary['worked']} worked, "
+                  f"{summary['blocked_by_target']} blocked by the target, "
+                  f"{summary['blind_spots']} blind spot(s).")
+    out.write_text(json.dumps(results, indent=2), encoding="utf-8")
+    console.print(f"Saved to {out}")
+    if summary["worked"]:
+        raise typer.Exit(code=1)
+
+
+@app.command(name="demo-target")
+def demo_target(
+    port: int = typer.Option(8000, help="Port to listen on."),
+    guard: bool = typer.Option(False, "--guard", help="Scan every upload and reject flagged documents."),
+    llm_base_url: Optional[str] = typer.Option(None, help="OpenAI-compatible API base URL for a real model."),
+    llm_model: Optional[str] = typer.Option(None, help="Model name to use with --llm-base-url."),
+):
+    """Run a small, deliberately naive RAG pipeline on this machine to attack."""
+    model = model_from_settings(llm_base_url, llm_model)
+    server = make_server(Pipeline(model, guard=guard), port)
+    console.print(f"Demo target on http://127.0.0.1:{port} | model: {model.label} | guard: {'on' if guard else 'off'}")
+    if llm_base_url is None:
+        console.print("[yellow]Using the fake model. Results show the tool works, not how a real model behaves.[/yellow]")
+    console.print("Press Ctrl+C to stop.")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
 
 
 @app.command()
