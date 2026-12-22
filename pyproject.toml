@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
-authors = [{ name = "Shashwat17-vit" }]
+authors = [{ name = "Shashwat Negi" }]
 keywords = ["rag", "security", "llm", "prompt-injection", "red-team"]
 classifiers = [
     "Development Status :: 3 - Alpha",

@@ -70,3 +70,10 @@ uv run pytest
 ## License
 
 No license has been selected for this project yet. Add a `LICENSE` file and matching project metadata before publishing if you intend to grant users reuse rights.
+
+## Author
+
+**Shashwat Negi**, AI Engineer working on AI agentic security.
+GitHub: [@Shashwat17-vit](https://github.com/Shashwat17-vit)
+
+Licensed under the MIT License.
