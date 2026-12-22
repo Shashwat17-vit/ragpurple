@@ -4,7 +4,7 @@
 
 [![PyPI](https://img.shields.io/pypi/v/ragpurple.svg)](https://pypi.org/project/ragpurple/)
 [![Python](https://img.shields.io/pypi/pyversions/ragpurple.svg)](https://pypi.org/project/ragpurple/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/Shashwat17-vit/ragpurple/blob/main/LICENSE)
 
 ```bash
 pip install ragpurple
@@ -216,8 +216,6 @@ ragpurple attack --target http://127.0.0.1:8000
 Saved to results.json
 ```
 
-> **Windows tip:** use `http://127.0.0.1:8000` rather than `http://localhost:8000`. The demo listens on IPv4 only, and `localhost` can make every request wait for an IPv6 attempt to time out first.
-
 **Turn on the guard and compare.** Restart the demo with `--guard`. It now runs the ragpurple scanner on every upload and rejects anything flagged:
 
 ```bash
@@ -374,4 +372,4 @@ GitHub: [@Shashwat17-vit](https://github.com/Shashwat17-vit)
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/Shashwat17-vit/ragpurple/blob/main/LICENSE)

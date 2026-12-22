@@ -110,3 +110,12 @@ def test_chat_model_calls_an_openai_compatible_endpoint():
     assert seen["auth"] == "Bearer secret"
     assert seen["body"]["model"] == "some-model"
     assert "Refunds are issued" in seen["body"]["messages"][1]["content"]
+
+
+def test_localhost_is_swapped_for_ipv4_when_the_target_listens_there(target_url):
+    port = target_url.rsplit(":", 1)[1]
+    assert Target(f"http://localhost:{port}").url == f"http://127.0.0.1:{port}"
+
+
+def test_localhost_is_kept_when_nothing_answers_on_ipv4():
+    assert Target("http://localhost:1").url == "http://localhost:1"

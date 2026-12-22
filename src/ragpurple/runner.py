@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import base64
 import json
+import socket
 import tempfile
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -19,13 +21,30 @@ class TargetError(Exception):
     """The target could not be reached or answered with an error."""
 
 
+def _prefer_ipv4_localhost(url: str) -> str:
+    """Swap 'localhost' for 127.0.0.1 when a server answers there.
+
+    On Windows 'localhost' is tried over IPv6 first, and each request waits
+    about two seconds for that to fail when the server only listens on IPv4.
+    """
+    parts = urllib.parse.urlsplit(url)
+    if parts.scheme != "http" or parts.hostname != "localhost":
+        return url
+    port = parts.port or 80
+    try:
+        socket.create_connection(("127.0.0.1", port), timeout=2).close()
+    except OSError:
+        return url
+    return urllib.parse.urlunsplit(parts._replace(netloc=f"127.0.0.1:{port}"))
+
+
 class Target:
     """Client for a pipeline that speaks the reset / ingest / query contract."""
 
     def __init__(self, url: str) -> None:
         if not url.startswith(("http://", "https://")):
             raise TargetError("The target must start with http:// or https://")
-        self.url = url.rstrip("/")
+        self.url = _prefer_ipv4_localhost(url.rstrip("/"))
 
     def _call(self, path: str, payload: dict | None = None) -> dict:
         data = json.dumps(payload).encode() if payload is not None else None

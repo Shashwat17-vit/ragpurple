@@ -102,7 +102,7 @@ RESULT_COLOURS = {
 
 @app.command()
 def attack(
-    target: str = typer.Option(..., help="URL of the pipeline to test, for example http://localhost:8000"),
+    target: str = typer.Option(..., help="URL of the pipeline to test, for example http://127.0.0.1:8000"),
     attacks: Optional[Path] = typer.Option(None, exists=True, help="Your own attacks YAML. Defaults to the built-in list."),
     out: Path = typer.Option(Path("results.json"), help="Where to save the results."),
 ):
@@ -163,7 +163,7 @@ def demo_target(
         server.server_close()
 
 
-@app.command()
+@app.command(hidden=True)
 def report(results: str = typer.Option("results.json", help="Results file to read.")):
     """Build the coverage chart from a results file."""
     typer.echo(f"report: not built yet (results={results})")
