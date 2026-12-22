@@ -8,3 +8,4 @@ build/
 results.json
 .env
 poisoned/
+samples/
