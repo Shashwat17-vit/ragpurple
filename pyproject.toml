@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ragpurple"
-version = "0.1.1"
+version = "0.1.2"
 description = "Purple-team testing for RAG pipelines: scan documents for hidden prompt injection, generate poisoned test files, and prove whether your pipeline obeys them (OWASP LLM01)."
 readme = "README.md"
 requires-python = ">=3.10"
