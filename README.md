@@ -312,6 +312,14 @@ Run `ragpurple COMMAND --help` for every option.
 
 ---
 
+## Release integrity
+
+- Releases are built and published by [GitHub Actions](https://github.com/Shashwat17-vit/ragpurple/blob/main/.github/workflows/publish.yml) using PyPI [Trusted Publishing](https://docs.pypi.org/trusted-publishers/). No long-lived PyPI token exists for this project.
+- From version 0.1.3, every file on PyPI carries a signed [provenance attestation](https://docs.pypi.org/attestations/) linking it to the exact commit and workflow run that built it.
+- Workflow actions are pinned to full commit hashes.
+
+---
+
 ## Development
 
 ```bash
